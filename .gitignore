@@ -16,7 +16,7 @@ docs/.vitepress/cache/
 Thumbs.db
 
 # IDE
-.vscode/
 .idea/
 *.swp
 *.swo
+config.bat
