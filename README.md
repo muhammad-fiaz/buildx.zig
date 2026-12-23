@@ -2,7 +2,6 @@
 
 <img  height="250" alt="image logo" src="https://github.com/user-attachments/assets/03c360c9-7609-4222-8c0a-76694ed14794" />
 
-
 <a href="https://muhammad-fiaz.github.io/buildx.zig/"><img src="https://img.shields.io/badge/docs-muhammad--fiaz.github.io-blue" alt="Documentation"></a>
 <a href="https://ziglang.org/"><img src="https://img.shields.io/badge/Zig-0.17.0+-orange.svg?logo=zig" alt="Zig Version"></a>
 <a href="https://github.com/muhammad-fiaz/buildx.zig"><img src="https://img.shields.io/github/stars/muhammad-fiaz/buildx.zig" alt="GitHub stars"></a>
@@ -13,8 +12,8 @@
 <a href="https://github.com/muhammad-fiaz/buildx.zig/actions/workflows/ci.yml"><img src="https://github.com/muhammad-fiaz/buildx.zig/actions/workflows/ci.yml/badge.svg" alt="CI"></a>
 <img src="https://img.shields.io/badge/platforms-linux%20%7C%20windows%20%7C%20macos-blue" alt="Supported Platforms">
 <a href="https://github.com/muhammad-fiaz/buildx.zig/releases/latest"><img src="https://img.shields.io/github/v/release/muhammad-fiaz/buildx.zig?label=Latest%20Release&style=flat-square" alt="Latest Release"></a>
-<a href="https://github.com/sponsors/muhammad-fiaz"><img src="https://img.shields.io/badge/Sponsor-GitHub-pink?style=social&logo=github" alt="GitHub Sponsors"></a>
 <a href="https://hits.sh/muhammad-fiaz/buildx.zig/"><img src="https://hits.sh/muhammad-fiaz/buildx.zig.svg?label=Visitors&extraCount=0&color=green" alt="Repo Visitors"></a>
+<a href="https://github.com/sponsors/muhammad-fiaz"><img src="https://img.shields.io/badge/GitHub%20Sponsors-Sponsor-181717?logo=github" alt="GitHub Sponsors"></a>
 
 <p><em>A minimal, efficient build system library for Zig</em></p>
 
@@ -118,7 +117,7 @@ Zig makes cross-compilation easy. Build for any target from any host:
 # Build for Linux ARM64 from Windows
 zig build -Dtarget=aarch64-linux
 
-# Build for Windows from Linux  
+# Build for Windows from Linux
 zig build -Dtarget=x86_64-windows
 
 # Build for macOS Apple Silicon from Linux
@@ -162,10 +161,10 @@ Add the dependency to your `build.zig.zon` file.
 
 ```zig
 .dependencies = .{
-    .buildx = .{
-        .url = "https://github.com/muhammad-fiaz/buildx.zig/archive/refs/tags/0.0.2.tar.gz",
-        .hash = "...", // Run `zig fetch --save <url>` to generate the hash.
-    },
+ .buildx = .{
+ .url = "https://github.com/muhammad-fiaz/buildx.zig/archive/refs/tags/0.0.2.tar.gz",
+ .hash = "...", // Run `zig fetch --save <url>` to generate the hash.
+ },
 },
 ```
 
@@ -183,9 +182,9 @@ To use a local checkout from another project, add a path dependency to your `bui
 
 ```zig
 .dependencies = .{
-    .buildx = .{
-        .path = "../buildx.zig",
-    },
+ .buildx = .{
+ .path = "../buildx.zig",
+ },
 },
 ```
 
@@ -195,8 +194,8 @@ After adding the dependency, import the module in your `build.zig`:
 
 ```zig
 const buildx_dep = b.dependency("buildx", .{
-    .target = target,
-    .optimize = optimize,
+ .target = target,
+ .optimize = optimize,
 });
 exe.root_module.addImport("buildx", buildx_dep.module("buildx"));
 ```
@@ -210,11 +209,11 @@ const std = @import("std");
 const buildx = @import("buildx");
 
 pub fn build(b: *std.Build) void {
-    _ = buildx.project(b, .{
-        .name = "hello",
-        .root = "src/main.zig",
-        .install = true,
-    });
+ _ = buildx.project(b, .{
+ .name = "hello",
+ .root = "src/main.zig",
+ .install = true,
+ });
 }
 ```
 
@@ -229,12 +228,12 @@ const std = @import("std");
 const buildx = @import("buildx");
 
 pub fn build(b: *std.Build) void {
-    _ = buildx.project(b, .{
-        .name = "math",
-        .root = "src/root.zig",
-        .kind = .library,
-        .tests = true,
-    });
+ _ = buildx.project(b, .{
+ .name = "math",
+ .root = "src/root.zig",
+ .kind = .library,
+ .tests = true,
+ });
 }
 ```
 
@@ -247,13 +246,13 @@ const std = @import("std");
 const buildx = @import("buildx");
 
 pub fn build(b: *std.Build) void {
-    _ = buildx.project(b, .{
-        .name = "myapp",
-        .root = "src/main.zig",
-        .cross = .{
-            .targets = buildx.targets.desktop(),
-        },
-    });
+ _ = buildx.project(b, .{
+ .name = "myapp",
+ .root = "src/main.zig",
+ .cross = .{
+ .targets = buildx.targets.desktop(),
+ },
+ });
 }
 ```
 
@@ -266,17 +265,17 @@ const std = @import("std");
 const buildx = @import("buildx");
 
 pub fn build(b: *std.Build) void {
-    var ws = buildx.workspace(b, .{
-        .members = &.{
-            buildx.MemberConfig.lib("core", "packages/core").with(.{ .tests = true }),
-            buildx.MemberConfig.exe("cli", "packages/cli").with(.{ .local_deps = &.{"core"}, .install = true, .run = true }),
-            buildx.MemberConfig.exe("server", "packages/server").with(.{ .local_deps = &.{"core"}, .install = true, .tests = true }),
-        },
-    });
+ var ws = buildx.workspace(b, .{
+ .members = &.{
+ buildx.MemberConfig.lib("core", "packages/core").with(.{ .tests = true }),
+ buildx.MemberConfig.exe("cli", "packages/cli").with(.{ .local_deps = &.{"core"}, .install = true, .run = true }),
+ buildx.MemberConfig.exe("server", "packages/server").with(.{ .local_deps = &.{"core"}, .install = true, .tests = true }),
+ },
+ });
 
-    _ = ws.build("core", .{});
-    _ = ws.build("cli", .{});
-    _ = ws.build("server", .{});
+ _ = ws.build("core", .{});
+ _ = ws.build("cli", .{});
+ _ = ws.build("server", .{});
 }
 ```
 
@@ -287,21 +286,21 @@ const std = @import("std");
 const buildx = @import("buildx");
 
 pub fn build(b: *std.Build) void {
-    _ = buildx.project(b, .{
-        .name = "myapp",
-        .root = "src/main.zig",
-        .link = .{
-            .include_paths = &.{"vendor/include"},
-            .lib_paths = &.{"vendor/lib"},
-            .system_libs = &.{
-                .{ .name = "ssl", .needs_libc = true },
-                .{ .name = "zlib" },
-            },
-            .frameworks = &.{"CoreFoundation"},
-            .link_libc = true,
-        },
-        .install = true,
-    });
+ _ = buildx.project(b, .{
+ .name = "myapp",
+ .root = "src/main.zig",
+ .link = .{
+ .include_paths = &.{"vendor/include"},
+ .lib_paths = &.{"vendor/lib"},
+ .system_libs = &.{
+ .{ .name = "ssl", .needs_libc = true },
+ .{ .name = "zlib" },
+ },
+ .frameworks = &.{"CoreFoundation"},
+ .link_libc = true,
+ },
+ .install = true,
+ });
 }
 ```
 
@@ -315,16 +314,16 @@ const std = @import("std");
 const buildx = @import("buildx");
 
 pub fn build(b: *std.Build) void {
-    const enable_feature = buildx.boolOption(b, "enable-feature", "Enable optional feature", false);
-    const version = buildx.stringOption(b, "app-version", "Application version", "1.0.0");
+ const enable_feature = buildx.boolOption(b, "enable-feature", "Enable optional feature", false);
+ const version = buildx.stringOption(b, "app-version", "Application version", "1.0.0");
 
-    std.debug.print("Feature: {}, Version: {s}\n", .{ enable_feature, version });
+ std.debug.print("Feature: {}, Version: {s}\n", .{ enable_feature, version });
 
-    _ = buildx.project(b, .{
-        .name = "myapp",
-        .root = "src/main.zig",
-        .install = true,
-    });
+ _ = buildx.project(b, .{
+ .name = "myapp",
+ .root = "src/main.zig",
+ .install = true,
+ });
 }
 ```
 
@@ -342,15 +341,15 @@ zig build -Denable-feature=true -Dapp-version=2.0.0
 
 ```zig
 const exe = buildx.project(b, .{
-    .name = "myapp",
-    .root = "src/main.zig",
+ .name = "myapp",
+ .root = "src/main.zig",
 });
 
 // Add C source files
 exe.root_module.addCSourceFiles(.{
-    .root = b.path("vendor"),
-    .files = &.{"lib.c"},
-    .flags = &.{"-O2"},
+ .root = b.path("vendor"),
+ .files = &.{"lib.c"},
+ .flags = &.{"-O2"},
 });
 
 // Add module imports
@@ -429,7 +428,7 @@ Creates a workspace for monorepo support.
 
 ```zig
 var ws = buildx.workspace(b, .{
-    .members = &.{...},
+ .members = &.{...},
 });
 _ = ws.build("core", .{});
 _ = ws.build("cli", .{});
@@ -441,7 +440,7 @@ Cross-compiles for multiple targets.
 
 ```zig
 buildx.crossCompile(b, exe, .{
-    .targets = buildx.targets.all(),
+ .targets = buildx.targets.all(),
 });
 ```
 
@@ -502,3 +501,7 @@ Contributions are welcome! Please:
 ## License
 
 MIT License - see [LICENSE](LICENSE) for details.
+
+## Support
+
+If this project helps you, support its development through [GitHub Sponsors](https://github.com/sponsors/muhammad-fiaz).
